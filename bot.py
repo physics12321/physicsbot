@@ -536,6 +536,7 @@ async def free_question(message: Message, state: FSMContext, tutor: AsyncOpenAI)
         )
         reply = (result.choices[0].message.content or "").strip()
     except APIError as error:
+        print("GROQ_DEBUG:", repr(error), flush=True)
         status = getattr(error, "status_code", None)
         if status == 429:
             explanation = "Groq сообщил о лимите запросов. Попробуй позже."
