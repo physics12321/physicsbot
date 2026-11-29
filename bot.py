@@ -532,7 +532,7 @@ async def free_question(message: Message, state: FSMContext, tutor: AsyncOpenAI)
                 *history, user_turn,
             ],
             temperature=0.4,
-            max_completion_tokens=600,
+            max_tokens=600,
         )
         reply = (result.choices[0].message.content or "").strip()
     except APIError as error:
