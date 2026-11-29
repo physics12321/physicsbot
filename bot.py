@@ -544,7 +544,7 @@ async def free_question(message: Message, state: FSMContext, tutor: AsyncOpenAI)
             explanation = "Groq отклонил доступ. Автору бота нужно проверить ключ и доступ к API."
         else:
             explanation = "Сейчас не удаётся получить ответ от Groq. Попробуй ещё раз."
-        await message.answer(f"Ошибка Groq: {error}")
+        await message.answer(explanation + " Задачи и теория доступны в главном меню.")
         return
 
     if not reply:
