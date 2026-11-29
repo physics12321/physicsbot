@@ -25,8 +25,7 @@ from openai import APIError, AsyncOpenAI
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_URL = "https://api.groq.com/openai/v1"
-MODEL = "llama-3.1-8b-instant"
-
+MODEL = "openai/gpt-oss-120b"
 # Файл будет лежать рядом с bot.py независимо от папки запуска.
 STATS_FILE = Path(__file__).resolve().with_name("stats.json")
 
